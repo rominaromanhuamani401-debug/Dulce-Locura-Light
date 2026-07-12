@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Locura Light — Postres que se atreven a ser saludables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2F4A34;
+    --forest-light:#476B4E;
+    --sage:#8FB48A;
+    --sage-light:#DCE9D6;
+    --blush:#D9737E;
+    --blush-dark:#B4515D;
+    --cream:#FBF7ED;
+    --cocoa:#6E4A34;
+    --ink:#26301F;
+    --ink-soft:#5B6555;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  header.nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 0;
+  }
+  .brandmark{display:flex;align-items:center;gap:10px;}
+  .brandmark .dot{width:12px;height:12px;border-radius:50%;background:var(--blush);}
+  .brandmark span{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--forest);}
+  .tagpill{
+    font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--forest);background:var(--sage-light);
+    padding:6px 14px;border-radius:999px;font-weight:600;
+  }
+
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;
+    align-items:center;padding:28px 0 64px;
+  }
+  @media (max-width:820px){ .hero{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--blush-dark);font-weight:600;font-size:13.5px;
+    letter-spacing:.03em;text-transform:uppercase;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(34px,4.6vw,52px);line-height:1.08;
+    margin:0 0 18px;color:var(--forest);
+  }
+  h1 em{font-style:italic;color:var(--blush-dark);}
+  .lede{font-size:17px;line-height:1.65;color:var(--ink-soft);max-width:440px;margin:0 0 28px;}
+
+  .benefits{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:8px;}
+  .benefit{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);}
+  .benefit .b-dot{width:7px;height:7px;border-radius:50%;background:var(--sage);flex:none;}
+
+  .plate-scene{position:relative;display:flex;align-items:center;justify-content:center;}
+  .plate{
+    width:340px;height:340px;border-radius:50%;
+    background:#fff;
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+    position:relative;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(0,0,0,.04);
+  }
+  .cake{position:relative;width:190px;height:150px;}
+  .layer{position:absolute;left:0;right:0;border-radius:14px;}
+  .layer.crumb{top:0;height:36px;background:var(--cocoa);}
+  .layer.cream{top:34px;height:52px;background:#EFDFCF;}
+  .layer.base{top:84px;height:56px;background:#7A5238;}
+  .berry{position:absolute;top:-14px;width:22px;height:22px;border-radius:50%;}
+  .berry:nth-child(1){left:14px;background:#8E2A48;}
+  .berry:nth-child(2){left:52px;top:-18px;width:18px;height:18px;background:#4B2E63;}
+  .berry:nth-child(3){left:86px;background:#8E2A48;}
+  .berry:nth-child(4){left:130px;top:-16px;width:19px;height:19px;background:var(--sage);}
+  .leaf{position:absolute;top:-26px;left:150px;width:26px;height:14px;background:var(--sage);border-radius:0 100% 0 100%;transform:rotate(20deg);}
+
+  .tag-ribbon{
+    position:absolute;top:14px;right:2px;background:var(--forest);
+    color:var(--sage-light);font-size:12px;font-weight:600;letter-spacing:.03em;
+    padding:8px 14px;border-radius:10px;transform:rotate(6deg);
+    animation:sway 4s ease-in-out infinite;
+  }
+  @keyframes sway{0%,100%{transform:rotate(6deg);}50%{transform:rotate(-2deg);}}
+
+  .crumbs span{
+    position:absolute;border-radius:50%;background:var(--cocoa);opacity:.35;
+  }
+  .crumbs span:nth-child(1){width:6px;height:6px;bottom:56px;left:44px;}
+  .crumbs span:nth-child(2){width:4px;height:4px;bottom:44px;left:280px;}
+  .crumbs span:nth-child(3){width:5px;height:5px;bottom:88px;right:36px;}
+
+  .card{
+    background:#fff;border-radius:20px;border:1px solid rgba(47,74,52,.12);
+    padding:32px 30px;box-shadow:0 18px 40px -28px rgba(47,74,52,.35);
+  }
+  .card h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:22px;
+    margin:0 0 6px;color:var(--forest);
+  }
+  .card p.sub{margin:0 0 22px;color:var(--ink-soft);font-size:14.5px;}
+
+  form{display:flex;flex-direction:column;gap:12px;}
+  label{font-size:12.5px;font-weight:600;color:var(--forest-light);margin-bottom:2px;display:block;}
+  input[type=text],input[type=email]{
+    width:100%;padding:12px 14px;border-radius:10px;
+    border:1px solid rgba(47,74,52,.18);background:#FAF9F5;
+    font-size:15px;font-family:inherit;color:var(--ink);outline:none;
+    transition:border-color .15s;
+  }
+  input:focus{border-color:var(--sage);}
+  button.cta{
+    margin-top:6px;background:var(--blush);color:#fff;border:none;
+    padding:14px 18px;border-radius:12px;font-size:15.5px;font-weight:600;
+    font-family:inherit;cursor:pointer;transition:background .15s, transform .1s;
+  }
+  button.cta:hover{background:var(--blush-dark);}
+  button.cta:active{transform:scale(.98);}
+  .fineprint{font-size:12px;color:#9AA396;margin-top:10px;text-align:center;}
+
+  .success{display:none;text-align:center;padding:12px 0 4px;}
+  .success .check{
+    width:46px;height:46px;border-radius:50%;background:var(--sage-light);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+  }
+  .success h3{font-family:'Fraunces',serif;font-weight:500;color:var(--forest);margin:0 0 8px;font-size:19px;}
+  .success p{color:var(--ink-soft);font-size:14px;margin:0;}
+
+  section.why{padding:20px 0 70px;border-top:1px solid rgba(47,74,52,.1);}
+  .why h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:28px;
+    color:var(--forest);text-align:center;margin:46px 0 40px;
+  }
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  @media (max-width:720px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{text-align:center;padding:10px 14px;}
+  .why-icon{
+    width:56px;height:56px;border-radius:50%;background:var(--sage-light);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+    font-size:22px;
+  }
+  .why-card h4{font-family:'Fraunces',serif;font-weight:500;font-size:17px;margin:0 0 8px;color:var(--forest);}
+  .why-card p{font-size:14px;color:var(--ink-soft);line-height:1.55;margin:0;}
+
+  footer{
+    background:var(--forest);color:var(--sage-light);text-align:center;
+    padding:34px 24px;font-size:13.5px;
+  }
+  footer strong{font-family:'Fraunces',serif;font-weight:500;color:#fff;font-size:16px;display:block;margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <div class="brandmark"><span class="dot"></span><span>Dulce Locura Light</span></div>
+    <div class="tagpill">Pastelería saludable</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">● Guía gratuita de recetas</div>
+      <h1>Postres que se atreven<br>a ser <em>saludables</em></h1>
+      <p class="lede">Ingredientes naturales, menos azúcar y todo el sabor de siempre. Regístrate y recibe gratis nuestra guía con 10 recetas dulces sin culpa.</p>
+      <div class="benefits">
+        <div class="benefit"><span class="b-dot"></span>Sin azúcar añadida</div>
+        <div class="benefit"><span class="b-dot"></span>Ingredientes naturales</div>
+        <div class="benefit"><span class="b-dot"></span>Opciones personalizadas</div>
+      </div>
+    </div>
+
+    <div class="plate-scene">
+      <div class="crumbs"><span></span><span></span><span></span></div>
+      <div class="plate">
+        <div class="cake">
+          <div class="berry"></div><div class="berry"></div><div class="berry"></div><div class="berry"></div>
+          <div class="leaf"></div>
+          <div class="layer crumb"></div>
+          <div class="layer cream"></div>
+          <div class="layer base"></div>
+        </div>
+        <div class="tag-ribbon">100% natural</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:480px;margin:0 auto 30px;">
+    <div class="card">
+      <div id="form-state">
+        <h2>Recibe tu guía gratuita</h2>
+        <p class="sub">10 recetas dulces sin azúcar, directo a tu correo.</p>
+        <form id="signup-form">
+          <div>
+            <label for="name">Nombre</label>
+            <input type="text" id="name" placeholder="Tu nombre" required>
+          </div>
+          <div>
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required>
+          </div>
+          <button type="submit" class="cta">Quiero mi guía gratis</button>
+        </form>
+        <p class="fineprint" id="status-msg">Nunca compartimos tu correo con terceros.</p>
+      </div>
+
+      <div class="success" id="success-state">
+        <div class="check">🌿</div>
+        <h3>¡Listo, <span id="success-name">amiga</span>!</h3>
+        <p>Revisa tu correo, tu guía de recetas está en camino.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>¿Por qué elegir Dulce Locura Light?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <h4>Ingredientes naturales</h4>
+        <p>Elaboramos cada postre con insumos de primera calidad, sin conservantes artificiales.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🍰</div>
+        <h4>Sin azúcar añadida</h4>
+        <p>Reducimos el azúcar sin sacrificar el sabor, para que disfrutes sin culpa.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💚</div>
+        <h4>Opciones personalizadas</h4>
+        <p>Alternativas fitness, integrales y bajas en calorías según tus objetivos.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <strong>Dulce Locura Light</strong>
+  Pastelería saludable · Lima, Perú
+</footer>
+
+<script>
+  const form = document.getElementById('signup-form');
+  const formState = document.getElementById('form-state');
+  const successState = document.getElementById('success-state');
+  const successName = document.getElementById('success-name');
+  const statusMsg = document.getElementById('status-msg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if(!name || !email) return;
+
+    const button = form.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Enviando...';
+
+    try {
+      const entry = { name, email, timestamp: new Date().toISOString() };
+      const key = 'suscriptores:' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+      const result = await window.storage.set(key, JSON.stringify(entry), true);
+      if(!result){ throw new Error('No se pudo guardar'); }
+      successName.textContent = name;
+      formState.style.display = 'none';
+      successState.style.display = 'block';
+    } catch(err){
+      statusMsg.textContent = 'Hubo un problema al registrar tu correo. Intenta de nuevo.';
+      button.disabled = false;
+      button.textContent = 'Quiero mi guía gratis';
+    }
+  });
+</script>
+
+</body>
+</html>
